@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import type { UseFormReturn } from "react-hook-form";
 import { supabase } from "../../../supabase/supabase";
-import type { SignupForm } from "./signup.schema";
+import type { SignupForm } from "../schema/signup.schema";
+import type { SignInForm } from "../schema/signin.schema";
 
 export function useSignUp(form: UseFormReturn<SignupForm>) {
     const navigate = useNavigate();
@@ -44,5 +45,26 @@ export function useSignUp(form: UseFormReturn<SignupForm>) {
         navigate("/app");
     };
 
-    return { onSubmit, confirmationSent };
+    return { onSubmit, confirmationSent, navigate };
+}
+
+export function useSignIn(form : UseFormReturn<SignInForm>) {
+    const navigate = useNavigate();
+    const { isSubmitting, errors } = form.formState;
+    const onSubmit = async ({
+        email,
+        password
+    } : SignInForm) => {
+        const {error} = await supabase.auth.signInWithPassword({
+            email,
+            password
+        });
+
+        if (error) {
+            form.setError("root", { message: error.message })
+        };
+
+        navigate("/app");
+    }
+    return {onSubmit, isSubmitting, errors, navigate}
 }

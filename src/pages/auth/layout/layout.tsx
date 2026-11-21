@@ -1,4 +1,4 @@
-import GradientContainer from "../../components/uis/gradientbg";
+import GradientContainer from "../../../components/uis/gradientbg";
 
 export default function AuthLayout({children}) {
     return (

@@ -1,86 +1,23 @@
 import { joiResolver } from "@hookform/resolvers/joi";
-import { Lock, Mail, User } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 
-import GenericForm, { getDefaultValues,type FormFields} from "../../../components/form";
-import AuthLayout from "../authpage";
-import { AuthHeader } from "../../components";
-import Button from "../../../components/uis/button";
-import { signupSchema, type SignupForm } from "./signup.schema";
-import { useSignUp } from "./hook";
+import GenericForm, { getDefaultValues} from "@components/form";
+import AuthHeader from "@pages/auth/components/authheader";
+import Button from "@uis/button";
+import AuthLayout from "../layout/layout";
 
-// Group labels are used as React keys: they must be unique.
-const fields: FormFields = [
-    {
-        label: "names",
-        columns: 2,
-        fields: [
-            {
-                type: "text",
-                name: "firstName",
-                label: "First name",
-                placeholder: "eg. John",
-                autoComplete: "given-name",
-            },
-            {
-                type: "text",
-                name: "lastName",
-                label: "Last name",
-                placeholder: "eg. Doe",
-                autoComplete: "family-name",
-            },
-        ],
-    },
-    {
-        type: "email",
-        name: "email",
-        label: "Email",
-        placeholder: "eg. example@gmail.com",
-        icon: Mail,
-        autoComplete: "email",
-    },
-    {
-        type: "text",
-        name: "userName",
-        label: "Username",
-        placeholder: "eg. user1234",
-        icon: User,
-        autoComplete: "username",
-    },
-    {
-        label: "passwords",
-        columns: 2,
-        fields: [
-            {
-                type: "password",
-                name: "password",
-                label: "Password",
-                placeholder: "At least 8 characters",
-                icon: Lock,
-                autoComplete: "new-password",
-            },
-            {
-                type: "password", 
-                name: "confirmPassword",
-                label: "Confirm password",
-                placeholder: "Same as password",
-                icon: Lock,
-                autoComplete: "new-password",
-            },
-        ],
-    },
-];
+import { signupSchema, type SignupForm } from "../schema/signup.schema";
+import { useSignUp } from "../hooks/hook";
+import { signUpFields } from "../config/signup.config";
 
 export default function SignUpPage() {
-    const navigate = useNavigate();
 
     const form = useForm<SignupForm>({
         resolver: joiResolver(signupSchema),
-        defaultValues: getDefaultValues(fields),
+        defaultValues: getDefaultValues(signUpFields),
     });
     
-    const { onSubmit, confirmationSent } = useSignUp(form);
+    const { onSubmit, confirmationSent, navigate } = useSignUp(form);
     const { errors, isSubmitting } = form.formState;
 
     return (
@@ -101,7 +38,7 @@ export default function SignUpPage() {
                 ) : (
                     <GenericForm
                         form={form}
-                        fields={fields}
+                        fields={signUpFields}
                         onSubmit={onSubmit}
                     >
                         {errors.root && (

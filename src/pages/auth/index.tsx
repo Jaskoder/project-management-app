@@ -1,5 +1,5 @@
-import SignInPage from "./signin/signinpage";
-import SignUpPage from "./signup/signuppage";
+import SignInPage from "./signin/page";
+import SignUpPage from "./signup/page";
 
 export {
     SignInPage,

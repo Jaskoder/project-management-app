@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { SignInPage, SignUpPage } from "@pages/auth";
-import HomePage from "@pages/homepage";
+import HomePage from "@pages/homepage/page";
 import ProtectedRoute from "@components/protected";
 import AuthProvider from "@hooks/auth";
 import NotFoundPage from "@pages/notfound/notfound";

@@ -1,3 +1,3 @@
-import HomePage from "./homepage";
+import HomePage from "./page";
 
 export default HomePage
