@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { supabase } from "../supabase/supabase";
+import { supabase } from "@supabasedir/supabase";
 import type { User } from "@supabase/supabase-js";
 
 

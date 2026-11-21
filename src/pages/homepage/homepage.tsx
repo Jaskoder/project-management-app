@@ -52,7 +52,7 @@ export default function HomePage() {
                     {renderNavItems()}
                 </div>
                 <div className="actions">
-                    <Button type="primary" className="w-32">
+                    <Button styleType="primary" className="w-32">
                         <Link to={"/auth/signin"}>
                             Sign in
                         </Link>

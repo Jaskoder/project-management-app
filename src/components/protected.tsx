@@ -1,5 +1,6 @@
 import { Outlet, Navigate, useLocation } from "react-router-dom";
-import { useAuth } from "../hooks/auth";
+import { useAuth } from "@hooks/auth";
+import AppLayout from "@app/components/layout";
 
 export default function ProtectedRoute() {
     const { isAuthenticated, loading } = useAuth();
@@ -22,5 +23,5 @@ export default function ProtectedRoute() {
             />
         );
     }
-    return <Outlet />;
+    return <AppLayout/>
 }

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Button from "../../../components/uis/button";
+import Button from "../../components/uis/button";
 import HeroIllustration from "./heroillustration";
 
 export default function HeroSection() {
@@ -26,7 +26,7 @@ export default function HeroSection() {
                     A software that eases your projects management process. Create teams and members, add teams to projects, watch every detail in your path to completing your projects
                 </p>
                 <div className="pt-8" >
-                    <Button type="primary" className="w-44">
+                    <Button styleType="primary" className="w-44">
                         <Link to={"/app"}>
                             Get started
                         </Link>

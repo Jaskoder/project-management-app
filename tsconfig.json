@@ -18,8 +18,14 @@
     "noFallthroughCasesInSwitch": true,
     "allowJs": true,
     "checkJs": false,
-    "paths" : {
-      
+    "paths": {
+      "@/*": ["./src/*"],
+      "@pages/*": ["./src/pages/*"],
+      "@app/*" : ["./src/pages/app/*"],
+      "@components/*" : ["./src/components/*"],
+      "@uis/*" : ["./src/components/uis/*"],
+      "@hooks/*" : ["./src/hooks/*"],
+      "@supabasedir/*" : ["./src/supabase/*"]
     }
   },
   "include": ["src"]

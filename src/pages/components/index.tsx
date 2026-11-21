@@ -1,9 +1,9 @@
-import AuthHeader from "./other/authheader";
-import FeaturesSection from "./other/featuresection";
-import Footer from "./other/footer";
-import Header from "./other/header";
-import HeroIllustration from "./other/heroillustration";
-import HeroSection from "./other/herosection";
+import AuthHeader from "./authheader";
+import FeaturesSection from "./featuresection";
+import Footer from "./footer";
+import Header from "./header";
+import HeroIllustration from "./heroillustration";
+import HeroSection from "./herosection";
 
 export {
     AuthHeader,
