@@ -77,7 +77,13 @@ function IconButton({ icon: Icon, label, className = "", ...props }: IconButtonP
 function NavLinkItem({ item: { icon: Icon, label, to }, collapsed }: NavLinkProps) {
 
     const { pathname } = useLocation();
-    const active = pathname === to || pathname.startsWith(`${to}/`);
+    const isActive = () => {
+        const isTo = pathname === to || pathname.startsWith(`${to}/`);
+        const isDashboard = label === "Dashboard";
+
+        return isTo || (isDashboard && pathname === "/app")
+    }
+    const active =  isActive() //pathname === to || pathname.startsWith(`${to}/`) || pathname === "/app";
 
     return (
         <li>

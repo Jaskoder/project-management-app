@@ -64,7 +64,7 @@ export default function SignUpPage() {
                                 type="button"
                                 styleType="secondary"
                                 className="w-1/2"
-                                onClick={() => navigate("/signin")}
+                                onClick={() => navigate("/auth/signin")}
                             >
                                 Sign in
                             </Button>

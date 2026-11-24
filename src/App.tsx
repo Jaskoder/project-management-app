@@ -4,6 +4,12 @@ import HomePage from "@pages/homepage/page";
 import ProtectedRoute from "@components/protected";
 import AuthProvider from "@hooks/auth";
 import NotFoundPage from "@pages/notfound/notfound";
+import DashboardScreen from "@features/dashboard/main";
+import ProfileScreen from "@features/profile/main";
+import SettingsScreen from "@features/settings/main";
+import TeamsScreen from "@features/teams/main";
+import MembersScreen from "@features/members/main";
+import ProjectsScreen from "@features/projects/main";
 
 
 const registerApp = () => {
@@ -21,13 +27,19 @@ function App() {
                     <Routes>
                         <Route path="/" element={<HomePage />}></Route>
                         <Route path="/app" element={<ProtectedRoute />}>
-                        
+                            <Route index element={<DashboardScreen />} />
+                            <Route path="dashboard" element={<DashboardScreen />} />
+                            <Route path="projects" element={<ProjectsScreen />} />
+                            <Route path="teams" element={<TeamsScreen />} />
+                            <Route path="members" element={<MembersScreen />} />
+                            <Route path="profile" element={<ProfileScreen />} />
+                            <Route path="settings" element={<SettingsScreen />} />
                         </Route>
                         <Route path="/auth">
                             <Route path="signin" element={<SignInPage />} />
                             <Route path="signup" element={<SignUpPage />} />
                         </Route>
-                        <Route path="*" element={<NotFoundPage/>}/>
+                        <Route path="*" element={<NotFoundPage />} />
                     </Routes>
                 </BrowserRouter>
             </AuthProvider>

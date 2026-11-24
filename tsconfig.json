@@ -25,7 +25,8 @@
       "@components/*" : ["./src/components/*"],
       "@uis/*" : ["./src/components/uis/*"],
       "@hooks/*" : ["./src/hooks/*"],
-      "@supabasedir/*" : ["./src/supabase/*"]
+      "@supabasedir/*" : ["./src/supabase/*"],
+      "@features/*" : ["./src/pages/app/features/*"]
     }
   },
   "include": ["src"]

@@ -17,7 +17,8 @@ export default defineConfig({
       "@uis": path.join(__dirname, "./src", "components", "uis"),
       "@app": path.join(__dirname, "./src", "pages", "app"),
       "@hooks": path.resolve(__dirname, "./src", "hooks"),
-      "@supabasedir": path.resolve(__dirname, "./src", "supabase")
+      "@supabasedir": path.resolve(__dirname, "./src", "supabase"),
+      "@features" : path.join(__dirname, "./src/pages/app/features"),
     }
   }
 })

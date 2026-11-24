@@ -5,7 +5,7 @@ export default function AppLayout() {
     return (
         <div className="flex">
             <Sidebar/>
-            <div className="content flex-1">
+            <div className="content flex-1 px-4">
                 <Outlet/>
             </div>
         </div>

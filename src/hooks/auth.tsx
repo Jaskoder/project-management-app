@@ -3,7 +3,7 @@ import { supabase } from "@supabasedir/supabase";
 import type { User } from "@supabase/supabase-js";
 
 
-type UserProfile = {
+export type UserProfile = {
     id: string
     email: string,
     user_name: string
