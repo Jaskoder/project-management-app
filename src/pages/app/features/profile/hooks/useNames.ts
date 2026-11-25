@@ -48,6 +48,7 @@ export const useNames = () => {
     });
 
     const onSubmit = async (data: NamesForm) => {
+
         const { error } = await supabase.from("profiles").update({
             first_name: data.firstName,
             last_name: data.lastName,

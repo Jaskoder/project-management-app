@@ -1,5 +1,4 @@
 import { type LucideIcon } from "lucide-react"
-import { View } from "../config/profile.config"
 
 type OptionProps = {
     title : string,
