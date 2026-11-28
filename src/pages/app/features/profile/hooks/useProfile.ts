@@ -4,17 +4,18 @@ import { useEffect, useState } from "react";
 
 export const useProfile = () => {
     const { view, goto } = useProfileStore();
-    const { profile: { photo_url, first_name, last_name, user_name } } = useAuth();
-    const [file, setFile] = useState(null);
-
-    useEffect(() => { }, [photo_url])
+    const { profile, loading, userId } = useAuth();
 
     return {
-        view,
-        goto,
-        photo_url,
-        first_name,
-        last_name,
-        user_name
+        navigation: {
+            view,
+            goto
+        },
+
+        profile,
+        authState: {
+            loading,
+            userId
+        }
     };
 };

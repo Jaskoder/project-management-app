@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { namesSchema } from "../schema/names.schema";
 import { supabase } from "@supabasedir/supabase";
+import { useToast } from "@/hooks/useToast";
 
 type NamesForm = {
     firstName: string;
@@ -13,7 +14,8 @@ type NamesForm = {
 };
 
 export const useNames = () => {
-    const { profile } = useAuth();
+    const { profile, reloadProfile } = useAuth();
+    const { showMessage } = useToast()
 
     const fields: FormFields = useMemo<FormFields>(
         () => [
@@ -58,6 +60,8 @@ export const useNames = () => {
         if (error) {
             form.setError("root", { message: error.message })
         }
+        reloadProfile()
+        showMessage("success", "Information updated", "Names have been updated")
     };
 
     return {

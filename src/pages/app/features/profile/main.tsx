@@ -4,13 +4,14 @@ import NamesForm from "./components/namesform";
 import { useProfile } from "./hooks/useProfile";
 import { profileOptions, View } from "./config/profile.config";
 import { ReactNode } from "react";
+import { useAuth } from "@/hooks/auth";
 
 const renderView = (view: View) => {
     let viewComponent: ReactNode;
 
     switch (view) {
         case "names":
-            viewComponent = <NamesForm/>;
+            viewComponent = <NamesForm />;
             break;
         case "security":
             viewComponent = <h1>Securité</h1>;
@@ -24,23 +25,33 @@ const renderView = (view: View) => {
 };
 
 export default function ProfilePage() {
-    const { view, goto, user_name, first_name, last_name, photo_url } = useProfile();
+
+    const {loading} = useAuth();
+    const {
+        profile,
+        navigation: { view, goto },
+        authState: { userId },
+    } = useProfile();
+
+    console.log(loading)
 
     return (
         <div className="flex flex-col items-start justify-start h-screen">
-            <ProfileCard
-                firstName={first_name}
-                lastName={last_name}
-                userName={user_name}
-                photoUrl={photo_url}
-            />
+            {!loading && (
+                <ProfileCard
+                    firstName={profile?.first_name}
+                    lastName={profile?.last_name}
+                    userName={profile?.user_name}
+                    photoUrl={profile?.photo_url}
+                    userId={userId}
+                />
+            )}
             <div className="flex w-full">
                 <div className="mt-4 min-w-1/2">
                     {profileOptions.map(({ title, description, icon, view }) => {
-
                         const onClick = () => {
-                            goto(view)
-                        }
+                            goto(view);
+                        };
                         return (
                             <Option
                                 title={title}

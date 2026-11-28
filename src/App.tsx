@@ -3,7 +3,6 @@ import { SignInPage, SignUpPage } from "@pages/auth";
 import HomePage from "@pages/homepage/page";
 import ProtectedRoute from "@components/protected";
 import AuthProvider from "@hooks/auth";
-import ToastProvider, { useToastContext } from "./hooks/toast";
 import NotFoundPage from "@pages/notfound/notfound";
 import DashboardScreen from "@features/dashboard/main";
 import ProfileScreen from "@features/profile/main";
@@ -11,7 +10,7 @@ import SettingsScreen from "@features/settings/main";
 import TeamsScreen from "@features/teams/main";
 import MembersScreen from "@features/members/main";
 import ProjectsScreen from "@features/projects/main";
-import ToastContainer from "./components/toast";
+import ToastProvider from "./hooks/useToast";
 
 const registerApp = () => {
     const className = `app bg-background text-on-background min-h-screen`;
