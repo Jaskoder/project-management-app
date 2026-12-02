@@ -9,6 +9,7 @@ import ProfileScreen from "@features/profile/main";
 import SettingsScreen from "@features/settings/main";
 import TeamsScreen from "@features/teams/main";
 import MembersScreen from "@features/members/main";
+import MembersDashboard from "@features/members/features/dahboard.feature";
 import ProjectsScreen from "@features/projects/main";
 import ToastProvider from "./hooks/useToast";
 
@@ -32,7 +33,9 @@ function App() {
                                 <Route path="dashboard" element={<DashboardScreen />} />
                                 <Route path="projects" element={<ProjectsScreen />} />
                                 <Route path="teams" element={<TeamsScreen />} />
-                                <Route path="members" element={<MembersScreen />} />
+                                <Route path="members" element={<MembersScreen />}>
+                                    <Route index element={<MembersDashboard/>}/>
+                                </Route>
                                 <Route path="profile" element={<ProfileScreen />} />
                                 <Route path="settings" element={<SettingsScreen />} />
                             </Route>

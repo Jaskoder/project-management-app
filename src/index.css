@@ -103,4 +103,13 @@ html[data-theme="dark"] {
     .hero-heading .app-name {
         font-size: clamp(2.6rem, 5vw + 2rem, 6rem);
     }
+
+    .vr-deco {
+        @apply flex items-center gap-2
+    }
+
+    .vr-deco::before {
+        content: "";
+        @apply w-1.5 h-4 bg-primary rounded
+    }
 }

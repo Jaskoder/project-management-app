@@ -30,7 +30,7 @@ export const BaseButton = ({ className, children, ...props }) => {
 
 export const Button = ({ className, styleType, children, ...props }: ButtonProps) => {
 
-    const themeClassName = getThemeFor(styleType);
+    const themeClassName = getThemeFor(styleType) || "";
     const fullClassNAme = themeClassName.concat(" ", className);
 
     return (

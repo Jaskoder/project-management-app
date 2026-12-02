@@ -155,9 +155,15 @@ export default function GenericForm<T extends FieldValues>({
                         key={item.label}
                         role="group"
                         aria-label={item.label}
-                        className={`grid grid-cols-1 gap-4 ${GRID_COLS[item.columns ?? 2]}`}
+
                     >
-                        {item.fields.map(renderField)}
+                        <label className="vr-deco flex text-sm text-muted border-b border-line pb-2 mb-1 font-semibold">
+                            {item?.label}
+                        </label>
+                        <div className={`grid grid-cols-1 gap-4 ${GRID_COLS[item.columns ?? 2]}`}>
+                            {item.fields.map(renderField)}
+                        </div>
+
                     </div>
                 ) : (
                     renderField(item)
