@@ -1,4 +1,4 @@
-import { UserProfile } from "@/hooks/auth";
+import { UserProfile } from "@/hooks/auth.hook";
 
 type AvatarProps = {
     firstName: string,

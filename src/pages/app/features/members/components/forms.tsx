@@ -81,7 +81,7 @@ export function WriteForm({ onCancel, mode }: Props) {
                         styleType="secondary"
                         disabled={isSubmitting}
                         onClick={onCancel}
-                        className="w-full sm:w-auto"
+                        className="w-full sm:w-auto min-w-32"
                     >
                         Cancel
                     </Button>
@@ -89,7 +89,7 @@ export function WriteForm({ onCancel, mode }: Props) {
                         type="submit"
                         styleType="primary"
                         disabled={isSubmitting}
-                        className="w-full sm:w-auto"
+                        className="w-full sm:w-auto min-w-32"
                     >
                         {isSubmitting ? formLabels[mode]?.pendingAction : formLabels[mode]?.actionText}
                     </Button>
@@ -99,6 +99,6 @@ export function WriteForm({ onCancel, mode }: Props) {
     );
 }
 
-export function AddMemberForm() {
-    return <WriteForm mode="create" />
+export function AddMemberForm({onCancel}) {
+    return <WriteForm mode="create" onCancel={onCancel}/>
 }

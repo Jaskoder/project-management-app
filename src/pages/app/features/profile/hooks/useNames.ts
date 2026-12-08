@@ -1,11 +1,11 @@
 import { FormFields, getDefaultValues } from "@/components/form";
-import { useAuth } from "@/hooks/auth";
+import { useAuth } from "@/hooks/auth.hook";
 import { joiResolver } from "@hookform/resolvers/joi";
 import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { namesSchema } from "../schema/names.schema";
 import { supabase } from "@supabasedir/supabase";
-import { useToast } from "@/hooks/useToast";
+import { useToast } from "@/hooks/toast.hook";
 
 type NamesForm = {
     firstName: string;

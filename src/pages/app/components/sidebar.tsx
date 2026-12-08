@@ -12,7 +12,7 @@ import {
 
 import { Link, useLocation } from "react-router-dom";
 import { sidebarStore } from "@app/store/sidebar.store";
-import { useAuth } from "@hooks/auth";
+import { useAuth } from "@/hooks/auth.hook";
 import Button, { type ButtonProps } from "@uis/button"
 type NavItem = {
     icon: LucideIcon;

@@ -1,5 +1,5 @@
 import { Outlet, Navigate, useLocation } from "react-router-dom";
-import { useAuth } from "@hooks/auth";
+import { useAuth } from "@/hooks/auth.hook";
 import AppLayout from "@app/components/layout";
 
 export default function ProtectedRoute() {

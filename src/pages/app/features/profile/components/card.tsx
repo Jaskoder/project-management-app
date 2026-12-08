@@ -2,8 +2,8 @@ import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { CameraIcon, Loader2Icon } from "lucide-react";
 import { useAvatarUpload, validateAvatar } from "../hooks/useAvatar";
 import Avatar from "./avatar";
-import { useToast } from "@/hooks/useToast";
-import { useAuth } from "@/hooks/auth";
+import { useToast } from "@/hooks/toast.hook";
+import { useAuth } from "@/hooks/auth.hook";
 
 type CardProps = {
     userId: string;

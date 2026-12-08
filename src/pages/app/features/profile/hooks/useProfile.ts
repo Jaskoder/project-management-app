@@ -1,4 +1,4 @@
-import { useAuth } from "@/hooks/auth";
+import { useAuth } from "@/hooks/auth.hook";
 import { useProfileStore } from "../store/profile.store";
 import { useEffect, useState } from "react";
 

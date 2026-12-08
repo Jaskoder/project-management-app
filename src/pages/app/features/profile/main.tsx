@@ -4,7 +4,7 @@ import NamesForm from "./components/namesform";
 import { useProfile } from "./hooks/useProfile";
 import { profileOptions, View } from "./config/profile.config";
 import { ReactNode } from "react";
-import { useAuth } from "@/hooks/auth";
+import { useAuth } from "@/hooks/auth.hook";
 
 const renderView = (view: View) => {
     let viewComponent: ReactNode;

@@ -1,4 +1,4 @@
-import { useAuth } from "@/hooks/auth";
+import { useAuth } from "@/hooks/auth.hook";
 import { memberSchema } from "../utils/schemas";
 import { useForm } from "react-hook-form";
 import { joiResolver } from "@hookform/resolvers/joi";
